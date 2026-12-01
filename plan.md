@@ -1,6 +1,6 @@
 # Ambient effects: implementation status and remaining plan
 
-Updated 2026-11-19.
+Updated 2026-12-01.
 
 ## Status
 
@@ -10,7 +10,7 @@ Updated 2026-11-19.
 | Magic Forest | Nine independent falling leaves with three silhouettes | Complete and visually accepted |
 | Starlight artwork | Scattered stars, left glow and Leo constellation | Complete and visually accepted |
 | Starlight ambient layer | Shooting stars with diagonal streaks and fading tails | Implemented; full browser checks pending |
-| Quiet | Small dust motes drifting upward | Planned |
+| Quiet | Nine soft green motes with staggered top and bottom passes | Implemented and browser-checked |
 
 ## Completed Magic Forest effect
 
@@ -74,16 +74,20 @@ because the local headless browsers failed to launch reliably; desktop/mobile,
 theme switching, UI interaction, animation loops and reduced motion still need
 the full browser verification described below.
 
-## Remaining effects
+## Quiet floating dust
 
-### Quiet: floating dust
+The existing three ambient spans anchor nine independent 12–15px green motes
+with feathered edges. Each span has a left mote in `::before`, a top mote in
+`::after`, and a bottom mote painted as a small background. The left motes
+descend 78vh. The top and bottom motes use shorter 7vh paths with the same
+sideways sway. Top passes start seven seconds apart on a 21s loop, and bottom
+passes start eight seconds apart on a 24s loop. The fades overlap at each
+edge, and reduced motion hides the layer.
 
-Use tiny circular motes in the Quiet palette, with slow upward drift and subtle
-horizontal movement. Keep opacity low and stagger the individual paths.
-
-For each effect, verify desktop/mobile rendering, theme switching, UI layering,
-pointer interaction, loop boundaries, and reduced-motion behavior before marking
-it fully verified. Quiet animation code has not been added yet.
+Quiet's translucent surfaces let the dust show through while the opaque
+video covers it. Browser checks at desktop and mobile sizes verified the
+layer order, visibility in Video and Lyrics views, staggered timing, invisible
+resets, theme switching, and reduced motion.
 
 ## Constraints and implementation notes
 
@@ -94,4 +98,4 @@ it fully verified. Quiet animation code has not been added yet.
   small shadows and animates their border radii so their six child leaves can
   move independently; it does not meet the original transform-only target.
 - Use viewport units for full-screen travel, not element-relative percentages.
-- Match theme colors, and keep resets invisible beyond viewport boundaries.
+- Match theme colors and keep resets invisible.
