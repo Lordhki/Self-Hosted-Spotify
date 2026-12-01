@@ -156,8 +156,10 @@ provides the neutral artwork plane and video geometry.
   Visibility changes pause/resume that same video.
 - `.ambient-effects` is a fixed, clipped, non-interactive layer at z-index 0,
   after artwork and below `.app`. Shared layout hides it by default. Magic Forest
-  and Starlight enable it; Quiet ambient effects remain planned. Starlight uses
-  sequential shooting-star streaks and hides the layer for reduced motion.
+  and Starlight enable it, as does Quiet. Starlight uses sequential shooting-star
+  streaks; Quiet uses nine staggered dust motes. All three hide the layer for
+  reduced motion. See the [theme design record](../../docs/archive/theme-design.md)
+  for effect details and validation limitations.
 
 The redundant Magic Forest `.app` z-index override, duplicate mobile sidebar
 width/implicit stretch, overwritten artwork declaration, duplicated section
