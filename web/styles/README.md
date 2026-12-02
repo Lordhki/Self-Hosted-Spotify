@@ -5,8 +5,8 @@ artwork and video behavior. There is no build step or styling framework.
 
 ## Ownership and cascade
 
-`main_menu.html` loads `styles/style.css`. The entry point imports these shared
-files in order:
+`main_menu.html` loads these shared stylesheets directly in order, allowing the
+browser to fetch them in parallel without a CSS `@import` chain:
 
 | File | Owns |
 | --- | --- |
@@ -20,6 +20,9 @@ application regions and stacking contexts stay in layout. Responsive rules run
 last, preserving width breakpoints at 1120, 960, 768 and 400px and the short-screen
 query at height <=720px / width >=769px. No cascade layers were added, avoiding a
 change to the existing specificity model.
+
+The interface uses the operating system's available sans-serif font stack; it
+does not make a third-party font request.
 
 Each `themes/<id>/ui.css` owns that theme's public appearance properties,
 artwork URLs, wallpaper source/rate and theme-color value under
