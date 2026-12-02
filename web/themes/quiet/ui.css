@@ -1,7 +1,7 @@
 /* Theme appearance and resources. The shared contract is documented in styles/README.md. */
 :root[data-theme="quiet"] {
   --theme-color: #0b1712;
-  --theme-wallpaper-src: "./quiet.mp4";
+  --theme-wallpaper-src: "./quiet.webm";
   --theme-wallpaper-rate: 0.9;
   --background-artwork: none;
   --background-artwork-opacity: 1;

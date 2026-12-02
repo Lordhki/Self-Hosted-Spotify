@@ -1,7 +1,7 @@
 /* Theme appearance and resources. The shared contract is documented in styles/README.md. */
 :root[data-theme="magic-forest"] {
   --theme-color: #0b2e1a;
-  --theme-wallpaper-src: "./magic-forest.mp4";
+  --theme-wallpaper-src: "./magic-forest.webm";
   --theme-wallpaper-rate: 1;
   --background-artwork: url("./MagicForest.jpg");
   --background-artwork-opacity: 0.25;

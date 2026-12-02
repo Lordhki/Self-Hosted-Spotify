@@ -1,7 +1,7 @@
 /* Theme appearance and resources. The shared contract is documented in styles/README.md. */
 :root[data-theme="starlight"] {
   --theme-color: #07111f;
-  --theme-wallpaper-src: "./starlight.mp4";
+  --theme-wallpaper-src: "./starlight.webm";
   --theme-wallpaper-rate: 0.9;
   --background-artwork: url("./Starlight.svg");
   --background-artwork-opacity: 1;

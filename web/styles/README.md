@@ -151,12 +151,10 @@ provides the neutral artwork plane and video geometry.
   `background-size: 100vw 100vh`, including its existing mobile/scroll behavior.
 - `.wallpaper-layer` and its cover-sized video keep the original geometry. One
   persistent muted, looping, inline video switches sources without replacing the
-  element. Theme CSS exposes these values: Starlight uses
-  `assets/starlight/6.mp4` at **0.1**, Quiet uses `assets/quiet/1.mp4` at
-  **0.5**, and Magic Forest uses
-  `themes/magic-forest/magic-forest.mp4` at normal speed (**1**). The Magic
-  Forest video is stored with Git LFS; run
-  `git lfs pull` after cloning to download it before serving the prototype.
+  element. Starlight and Quiet play their theme WebM files at **0.9**, and Magic
+  Forest plays its WebM at normal speed (**1**). All three videos are stored
+  with Git LFS. Run `git lfs pull` after cloning to download them before
+  serving the prototype.
   Visibility changes pause/resume that same video.
 - `.ambient-effects` is a fixed, clipped, non-interactive layer at z-index 0,
   after artwork and below `.app`. Shared layout hides it by default. Magic Forest
