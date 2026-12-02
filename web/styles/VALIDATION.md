@@ -78,9 +78,9 @@ local-resource/console errors occurred in the functional checks.
 ## Architecture trade-offs
 
 The public appearance contract and theme-loading flow are documented in
-`README.md` beside this file. Shared styles are linked directly from
-`main_menu.html` in cascade order, avoiding a CSS `@import` chain without adding
-a build pipeline or external font request. Initial palette loading briefly holds
+`README.md` beside this file. Native CSS imports add small local stylesheet
+requests and avoid introducing a build pipeline. Initial palette loading briefly
+holds
 body visibility; complete fallbacks and per-request timeouts bound failure
 recovery. A failed switch keeps the current theme and logs a warning rather than
 adding a new error UI during an architectural refactor.
@@ -187,3 +187,10 @@ painting. Only the six pseudo-element leaves use transform/opacity motion. The
 original transform-only performance target was relaxed to keep all nine leaves
 independent without changing the three-span markup. No performance benchmark was
 run.
+
+## Follow-up: stylesheet and font loading
+
+PR #22 replaced the shared CSS import chain with direct HTML links and removed
+Google Fonts. The follow-up restores Inter via a direct HTML stylesheet link
+with system UI fallbacks, while retaining the shared cascade order. Browser
+font-loading and offline fallback checks have not been independently rerun.
