@@ -78,9 +78,10 @@ local-resource/console errors occurred in the functional checks.
 ## Architecture trade-offs
 
 The public appearance contract and theme-loading flow are documented in
-`README.md` beside this file. Native CSS imports add small local stylesheet
-requests and avoid introducing a build pipeline. Initial palette loading briefly
-holds body visibility; complete fallbacks and per-request timeouts bound failure
+`README.md` beside this file. Shared styles are linked directly from
+`main_menu.html` in cascade order, avoiding a CSS `@import` chain without adding
+a build pipeline or external font request. Initial palette loading briefly holds
+body visibility; complete fallbacks and per-request timeouts bound failure
 recovery. A failed switch keeps the current theme and logs a warning rather than
 adding a new error UI during an architectural refactor.
 
