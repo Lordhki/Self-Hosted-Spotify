@@ -21,8 +21,9 @@ last, preserving width breakpoints at 1120, 960, 768 and 400px and the short-scr
 query at height <=720px / width >=769px. No cascade layers were added, avoiding a
 change to the existing specificity model.
 
-The interface uses the operating system's available sans-serif font stack; it
-does not make a third-party font request.
+The primary typeface is Inter (400, 500, 600, 700), loaded from Google Fonts
+through a direct HTML stylesheet link with preconnect hints. System UI and
+sans-serif are ordered fallbacks; shared CSS remains directly linked.
 
 Each `themes/<id>/ui.css` owns that theme's public appearance properties,
 artwork URLs, wallpaper source/rate and theme-color value under
